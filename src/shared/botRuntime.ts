@@ -8,8 +8,6 @@ export const RUNTIME = "node";
 
 export const LAUNCHER_PATH = "/serverk/launcher.mjs";
 
-export const INSTALL_MODE = "install";
-
 export const INSTALL_STAMP = `${BOT_STATE_DIR}/install.json`;
 
 export const HEAP_SHARE = 0.75;

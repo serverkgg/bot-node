@@ -12,8 +12,9 @@ import {
 	LOGIN_LINE,
 	NODE_RULES,
 } from "@serverkgg/bridge/bot";
-import { READY_LINE as LAUNCHER_READY_LINE } from "../image/launcher.mjs";
+import { READY_LINE as LAUNCHER_READY_LINE } from "@serverkgg/bridge/bot/launcher";
 import { driver } from "./driver";
+import { LAUNCHER_PATH } from "./shared";
 import { fakeContext } from "./testing";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -46,8 +47,15 @@ describe("validating the driver the way the platform does", () => {
 
 	it("ships the detection table the launcher reads inside the image", () => {
 		expect(readFileSync(`${ROOT}image/Dockerfile`, "utf8")).toContain(
-			"COPY image/launcher.mjs image/git-askpass image/detect.json /serverk/",
+			"COPY image/git-askpass image/detect.json /serverk/",
 		);
+	});
+
+	it("ships the launcher the bridge compiles at the path the driver starts", () => {
+		const manifest = JSON.parse(readFileSync(`${ROOT}package.json`, "utf8"));
+
+		expect(manifest.scripts.compile).toBe("serverk-bridge compile --launcher");
+		expect(readFileSync(`${ROOT}image/Dockerfile`, "utf8")).toContain(`COPY dist/launcher.mjs ${LAUNCHER_PATH}`);
 	});
 });
 

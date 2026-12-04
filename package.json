@@ -5,7 +5,7 @@
 	"scripts": {
 		"prepare": "git config core.hooksPath .githooks",
 		"postinstall": "serverk-bridge link && (serverk-bridge rules || true)",
-		"compile": "serverk-bridge compile",
+		"compile": "serverk-bridge compile --launcher",
 		"validate": "serverk-bridge validate",
 		"schema": "serverk-bridge schema",
 		"rules": "serverk-bridge rules",

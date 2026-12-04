@@ -12,7 +12,6 @@ This repository holds the Node bot runtime: everything Serverk needs to run your
 - `serverk.schema.json`: the JSON Schema of `serverk.yml` for the editor, written by `serverk-bridge schema`.
 - `src/`: the driver, built on `@serverkgg/bridge`; `src/driver.ts` exports it and `src/main.ts` serves it.
 - `image/Dockerfile`: the container image, with the compiled bridge as its entrypoint.
-- `image/launcher.mjs`: what the bridge starts; it puts the deployed code in place, installs its dependencies and starts the bot.
 - `image/detect.json`: the start and install table the launcher reads, written by `serverk-bridge detect-table`.
 - `templates/`: starter bots, synced to the public `serverkgg/bot-template-*` repositories by `bunx outdo templates`.
 - `assets/`: the logo and the banner the site and the panel show.
@@ -45,7 +44,7 @@ Everything runs on [Bun](https://bun.sh).
 - `bun run tsc`: type-checks the code.
 - `bun run test`: runs the tests.
 - `bun run validate`: runs the checks the platform runs at publish, and fails while this README is out of date.
-- `bun run compile`: builds `dist/bridge`, the linux/amd64 binary the image starts.
+- `bun run compile`: builds `dist/bridge`, the linux/amd64 binary the image starts, and `dist/launcher.mjs`, what the bridge starts; it puts the deployed code in place, installs its dependencies and starts the bot.
 
 `.githooks/pre-commit` runs `bun run fix`, `bun run tsc`, `bun run test`, `bun run validate`, `bunx serverk-bridge schema --check` and `bunx serverk-bridge detect-table --check` before every commit. There is no CI: a commit that passes the hook is ready.
 

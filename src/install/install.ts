@@ -1,8 +1,7 @@
 import { type Bridge, BridgeKind, BridgeUserError } from "@serverkgg/bridge";
-import { BOT_STATE_DIR, DEPLOYMENT_COMMIT_LENGTH, readDeploymentState } from "@serverkgg/bridge/bot";
+import { BOT_INSTALL_MODE, BOT_STATE_DIR, DEPLOYMENT_COMMIT_LENGTH, readDeploymentState } from "@serverkgg/bridge/bot";
 import {
 	botPlatformOf,
-	INSTALL_MODE,
 	launcherCommand,
 	processEnvironment,
 	RUNTIME,
@@ -49,7 +48,7 @@ export const install: Bridge.Install = {
 	async run(context) {
 		await context.files.ensure(BOT_STATE_DIR);
 
-		const result = await context.exec(launcherCommand(INSTALL_MODE), {
+		const result = await context.exec(launcherCommand(BOT_INSTALL_MODE), {
 			timeoutMs: INSTALL_TIMEOUT_MS,
 			environment: processEnvironment(context),
 			onOutput(line) {

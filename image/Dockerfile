@@ -38,7 +38,9 @@ ENV TZ=UTC \
 
 COPY dist/bridge /serverk/bridge
 
-COPY image/launcher.mjs image/git-askpass image/detect.json /serverk/
+COPY dist/launcher.mjs /serverk/launcher.mjs
+
+COPY image/git-askpass image/detect.json /serverk/
 
 RUN chmod 0755 /serverk/bridge /serverk/git-askpass; \
     chmod 0644 /serverk/launcher.mjs /serverk/detect.json
